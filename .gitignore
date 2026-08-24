@@ -1,0 +1,26 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.bak
+*.log
+.Python
+
+# Environment — contains API keys (NEVER commit this!)
+.env
+
+# Playwright browser binaries
+.playwright/
+
+# Agent workspace files (generated at runtime)
+workspace/
+workspace_old_backup/
+workspace/_screenshots/
+
+# IDE
+.idea/
+.vscode/
+*.swp
