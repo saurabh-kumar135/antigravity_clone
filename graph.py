@@ -99,7 +99,7 @@ def _extract_tool_call(text: str):
 
 
 # ── Agent node ──
-def agent_node(state: dict) -> dict:
+async def agent_node(state: dict) -> dict:
     messages  = state.get("messages", [])
     iteration = state.get("iteration", 0)
 
@@ -149,7 +149,10 @@ def agent_node(state: dict) -> dict:
 
         if tool_name in TOOL_MAP:
             try:
-                result = TOOL_MAP[tool_name].invoke(tool_args)
+                if hasattr(TOOL_MAP[tool_name], "ainvoke"):
+                    result = await TOOL_MAP[tool_name].ainvoke(tool_args)
+                else:
+                    result = TOOL_MAP[tool_name].invoke(tool_args)
             except Exception as e:
                 result = f"Tool error: {e}"
         else:
@@ -189,12 +192,12 @@ graph.add_conditional_edges("agent", should_continue, {"continue": "agent", "don
 agent = graph.compile()
 
 
-def run_agent(user_message: str, conversation_history: list = None) -> str:
+async def run_agent(user_message: str, conversation_history: list = None) -> str:
     """Run the agent with a user message and return the response."""
     history  = conversation_history or []
     messages = history + [{"role": "user", "content": user_message}]
 
-    result = agent.invoke({
+    result = await agent.ainvoke({
         "messages":       messages,
         "iteration":      0,
         "max_iterations": 20,
