@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+audit.log
+data/
+gemini-workspace/
+*.log
+
